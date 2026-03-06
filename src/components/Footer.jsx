@@ -1,73 +1,40 @@
-import React from "react";
-import { Github, Linkedin, Instagram, ExternalLink } from "lucide-react";
-import "./Footer.css";
+import './Footer.css'
 
 const Footer = () => {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="site-footer">
-      <div className="footer-content">
-        <div className="footer-brand">
-          <h3>&lt;TurmaDev /&gt;</h3>
-          <p style={{ fontSize: "0.85rem", opacity: 0.7 }}>
-            // codando_o_amanha.sh
-            <br />
-            Transformando ideias em realidade digital.
-          </p>
+    <footer className="footer">
+      <div className="footer-container">
+        <div className="footer-left">
+          <a href="#hero" className="footer-logo">Ian<span>.</span></a>
+          <p>Desenvolvido com 💜 por Ian Filipe</p>
         </div>
 
-        <div className="footer-links">
-          <h4>// navegação</h4>
-          <a href="#home">Home</a>
-          <a href="#about">sobre</a>
-          <a href="#projects">projetos</a>
+        <div className="footer-center">
+          <div className="footer-links">
+            {['Início', 'Sobre', 'Skills', 'Projetos', 'Contato'].map((item, i) => (
+              <a key={i} href={`#${['hero', 'sobre', 'skills', 'projetos', 'contato'][i]}`}>
+                {item}
+              </a>
+            ))}
+          </div>
         </div>
 
-        <div className="footer-links">
-          <h4>// social</h4>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={16} /> github
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Linkedin size={16} /> linkedin
-          </a>
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Instagram size={16} /> instagram
+        <div className="footer-right">
+          <a href="https://github.com/Ianzinhovp" target="_blank" rel="noreferrer" className="footer-social">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
           </a>
         </div>
       </div>
 
-      <div
-        style={{ textAlign: "center", fontSize: "0.8rem", color: "#585b70" }}
-      >
-        © 2026 - Desenvolvido pela Turma de Bariri
+      <div className="footer-bottom">
+        <p>© {year} Ian Filipe · Todos os direitos reservados</p>
       </div>
-
-      {/* Barra de Status integrada ao final da página
-      <div className="footer-status-bar">
-        <div className="status-left">
-          <span>main*</span>
-          <span>0 ⊗ 0 △</span>
-        </div>
-        <div className="status-right">
-          <span>UTF-8</span>
-          <span>{"{ }"} React Stable</span>
-        </div>
-      </div> */}
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
- 
+export default Footer

@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg-void: #07060f;
+  --bg-deep: #0d0b1a;
+  --bg-surface: #110f22;
+  --bg-card: #16132b;
+  --bg-elevated: #1c1836;
+
+  --purple-core: #4a1d8f;
+  --purple-vivid: #6b2fc9;
+  --purple-glow: #8b44f0;
+  --purple-soft: #a06cf8;
+  --purple-mist: rgba(107, 47, 201, 0.15);
+
+  --text-white: #f4f1ff;
+  --text-silver: #b8b0d8;
+  --text-muted: #6e6890;
+
+  --accent-gold: #d4a843;
+
+  --border-faint: rgba(107, 47, 201, 0.18);
+  --border-subtle: rgba(107, 47, 201, 0.35);
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --transition: 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-purple: 0 0 40px rgba(107, 47, 201, 0.25);
+  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--purple-vivid);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--purple-core); border-radius: 2px; }
+
+a { text-decoration: none; color: inherit; }
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== SHARED SECTION STYLES ===== */
+.section {
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--purple-soft);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--purple-soft);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text-white);
+  margin-bottom: 60px;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--purple-soft);
+}

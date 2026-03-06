@@ -1,69 +1,116 @@
-/* Contato */
-.contact-section {
-    padding: 80px 10%;
-    background-color: #1e1e2e;
-    /* border-top: 1px solid #313244; */
+.contact {
+  background: var(--bg-void);
+  position: relative;
+  overflow: hidden;
 }
 
-.contact-container {
-    max-width: 600px;
-    margin: 0 auto;
-    background: #181825;
-    padding: 30px;
-    border-radius: 8px;
-    border: 1px solid #313244;
+.contact::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--purple-vivid), transparent);
 }
 
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.contact-inner {
+  position: relative;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 0;
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-family: 'Courier New', monospace;
+.contact-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(74, 29, 143, 0.3) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.input-group label {
-    color: #cba6f7;
-    font-size: 0.9rem;
+.contact-inner .section-label {
+  justify-content: center;
 }
 
-.input-group input,
-.input-group textarea {
-    background: #1e1e2e;
-    border: 1px solid #313244;
-    padding: 12px;
-    color: white;
-    border-radius: 4px;
-    outline: none;
+.contact-inner .section-label::before { display: none; }
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--text-white);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
 }
 
-.input-group input:focus {
-    border-color: #89b4fa;
+.contact-title em {
+  font-style: italic;
+  color: var(--purple-soft);
 }
 
-/* Rodapé Estilo VS Code */
-.footer-status-bar {
-    background-color: #3174f1;
-    /* Azul clássico de barra de status */
-    color: white;
-    padding: 5px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: sans-serif;
-    font-size: 0.8rem;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+.contact-desc {
+  font-size: 1rem;
+  color: var(--text-silver);
+  line-height: 1.7;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
 }
 
-.status-left,
-.status-right {
-    display: flex;
-    gap: 15px;
+.contact-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--purple-core), var(--purple-vivid));
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 30px rgba(107, 47, 201, 0.4);
+  font-family: var(--font-body);
+}
+
+.contact-email:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(107, 47, 201, 0.6);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-silver);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: var(--transition);
+}
+
+.contact-link:hover {
+  border-color: var(--purple-glow);
+  color: var(--text-white);
+  background: var(--purple-mist);
 }

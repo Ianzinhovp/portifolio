@@ -1,25 +1,24 @@
 import './App.css'
-import Hero from'./components/Hero'
 import Navbar from './components/Navbar'
-import Gallery from './components/Gallery'
+import Hero from './components/Hero'
 import About from './components/About'
-import About from './components/Footer'
-import About from './components/Contact'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
 function App() {
-  
-
   return (
-    <div>
+    <div className="app">
       <Navbar />
-      <div style={{paddingTop: "70px  "}}>
+      <main>
         <Hero />
-        <Gallery />
         <About />
+        <Skills />
+        <Projects />
         <Contact />
-        <Footer />
-        
-      </div>
+      </main>
+      <Footer />
     </div>
   )
 }

@@ -1,0 +1,6 @@
+/* Reset only — all design tokens are in App.css */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
